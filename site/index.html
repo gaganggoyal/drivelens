@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DriveLens v2.0.0 — Offline storage X-Ray and file organizer for Mac</title>
-  <meta name="description" content="Map your Mac’s storage, find duplicates and organize files offline. Download DriveLens for Apple Silicon with Apple Vision OCR, reversible sorting and optional local AI.">
+  <title>DriveLens v2.0.0 — Offline file organizer for macOS, Windows and Linux VPS</title>
+  <meta name="description" content="Map storage, find duplicates and organize files offline on macOS Apple Silicon, Windows 10/11 x64 and headless Linux servers. Preview every move and undo a sort in one click.">
   <meta name="theme-color" content="#090b10">
   <link rel="canonical" href="https://drivelens.pages.dev">
   <link rel="icon" type="image/svg+xml" href="assets/lens.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://drivelens.pages.dev">
-  <meta property="og:title" content="DriveLens — X-Ray &amp; Organize Your Mac">
-  <meta property="og:description" content="See what takes up space. Preview every move. Sort files on Apple Silicon, entirely offline.">
+  <meta property="og:title" content="DriveLens — Map and organize your files offline">
+  <meta property="og:description" content="See what takes up space. Preview every move. Sort files on Mac, Windows or a Linux VPS.">
   <meta property="og:image" content="https://drivelens.pages.dev/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DriveLens scanning a hard drive and organizing local files on Mac">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DriveLens — X-Ray &amp; Organize Your Mac">
-  <meta name="twitter:description" content="A private storage map and reversible file organizer for Apple Silicon.">
+  <meta name="twitter:title" content="DriveLens — Map and organize your files offline">
+  <meta name="twitter:description" content="A private storage map and reversible file organizer for macOS, Windows and Linux VPS.">
   <meta name="twitter:image" content="https://drivelens.pages.dev/assets/preview.jpg">
   <meta name="twitter:image:alt" content="DriveLens scanning a hard drive and organizing local files on Mac">
   <style>
@@ -52,9 +52,9 @@
     section { scroll-margin-top: 24px }
     p { color: var(--text) }
     code { font: .9em/1.6 var(--mono); overflow-wrap: anywhere; color: #d7e5ff }
-    p a, .steps a, .hash a { color: var(--blue); text-underline-offset: 3px }
-    p a:hover, .steps a:hover, .hash a:hover { text-decoration: underline }
-    .row, .brand, .btn, .downloads a, .segment button, .hash a { display: flex; align-items: center }
+    p a, .steps a { color: var(--blue); text-underline-offset: 3px }
+    p a:hover, .steps a:hover { text-decoration: underline }
+    .row, .brand, .btn, .downloads a, .segment button { display: flex; align-items: center }
     .spread { justify-content: space-between }
     header { border-bottom: 1px solid #ffffff12; background: #090b10 }
     header .wrap { min-height: 80px; gap: clamp(28px,4vw,64px) }
@@ -107,10 +107,10 @@
     .downloads i { width: 3px; height: 3px; background: #626978; border-radius: 50% }
     .panel { background: linear-gradient(115deg,#121a2a88,transparent 58%), #0f121a; border: 1px solid var(--line); border-radius: 20px }
     .launch { display: grid; grid-template-columns: 33% 1fr; gap: 4%; padding: clamp(24px,3vw,39px); align-items: start }
-    .launch h2, .verify h2 { gap: 13px; font-size: 24px; letter-spacing: -.035em; line-height: 1.25 }
+    .launch h2 { gap: 13px; font-size: 24px; letter-spacing: -.035em; line-height: 1.25 }
     .icon { width: 40px; height: 40px; display: inline-grid; place-items: center; color: var(--blue); border: 1px solid #4780ee40; border-radius: 11px; background: #326fc31f; flex: none }
     .icon svg { width: 22px; height: 22px }
-    .launch p, .verify p { font-size: 15px; margin-top: 16px }
+    .launch p { font-size: 15px; margin-top: 16px }
     .steps { padding: 0 0 0 5%; border-left: 1px solid var(--line); margin: 0; list-style: none; counter-reset: step; font-size: 15px; color: #cad2e1 }
     .steps li { padding-left: 37px; position: relative; counter-increment: step }
     .steps li + li { margin-top: 15px }
@@ -118,7 +118,7 @@
     .steps strong, .steps code { color: #f2f6ff }
     .steps small { display: block; margin-top: 9px; color: #9da9bb; font-size: 13px }
     .command { display: flex; align-items: center; gap: 16px; background: #080b12; margin-top: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 10px 17px }
-    .command code { flex: 1; min-width: 0; white-space: pre-wrap; font-size: 13px; color: #e4ebfa }
+    .command code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; color: #e4ebfa }
     .copy { flex: none; min-width: 79px; gap: 7px; min-height: 34px; font-size: 13px; padding-inline: 10px; border-radius: 7px; font-weight: 500 }
     .copy svg { width: 15px; height: 15px }
     .copy.done { color: #75e4bf }
@@ -142,14 +142,6 @@
     .features h3 { font-size: 20px; margin: 21px 0 9px; letter-spacing: -.03em; line-height: 1.28 }
     .features p { font-size: 15px }
     .features code { color: #bfd8ff }
-    .verify { padding: clamp(24px,3vw,40px); max-width: 1040px; margin-bottom: clamp(66px,7vw,110px) }
-    .hash { margin: 24px 0; border-block: 1px solid var(--line) }
-    .hash > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 22px; padding-block: 18px }
-    .hash > div + div { border-top: 1px solid var(--line) }
-    .hash a { gap: 9px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; min-width: 0 }
-    .hash svg { width: 16px; height: 16px }
-    .hash small { font-weight: 400; font-size: 13px; color: var(--text) }
-    .hash code { color: #cbd7eb; font-size: 13px; grid-row: 1 / 3; grid-column: 2 }
     footer { border-top: 1px solid var(--line) }
     footer .wrap { padding-block: 34px; gap: 26px; color: #aab5c8; font-size: 14px; flex-wrap: wrap }
     footer span { gap: 10px; margin-right: auto }
@@ -175,7 +167,6 @@
       .intro p { width: 56% }
       .art { width: 46%; left: 53.6%; top: 43% }
       .features { grid-template-columns: repeat(2,1fr) }
-      .hash code { grid-row: 3; grid-column: 1 }
       header .wrap { gap: 22px }
       nav { gap: 19px }
     }
@@ -205,14 +196,14 @@
       .downloads { justify-content: center; gap: 1.45vw; font-size: clamp(10px,3.1vw,14px) }
       .downloads svg { display: none }
       .art { position: static; width: 100%; transform: none; margin: 14px auto 0; max-width: 440px }
-      .launch, .verify { padding: 23px 20px; border-radius: 16px }
-      .launch h2, .verify h2 { font-size: 21px; gap: 11px }
-      .launch p, .steps, .verify p { font-size: 14px }
+      .launch { padding: 23px 20px; border-radius: 16px }
+      .launch h2 { font-size: 21px; gap: 11px }
+      .launch p, .steps { font-size: 14px }
       .steps li { padding-left: 32px }
       .steps li::before { width: 22px; line-height: 22px }
       .command { position: relative; flex-direction: column; gap: 10px; align-items: start; padding: 13px }
       .steps .command, .steps small { margin-left: -32px }
-      .command code { font-size: 12.5px }
+      .command code { font-size: 12.5px; max-width: 100% }
       .copy { align-self: flex-end; min-height: 36px }
       .heading p { font-size: 16px }
       .toolbar { justify-content: center; gap: 9px }
@@ -221,9 +212,6 @@
       #zoom img { max-width: none; height: min(74dvh,650px) }
       .features { grid-template-columns: 1fr; gap: 12px }
       .features h3 { margin-top: 15px }
-      .hash > div { grid-template-columns: 100%; gap: 4px }
-      .hash a { font-size: 13px }
-      .hash code { margin-top: 7px; font-size: 12px }
       footer .wrap { justify-content: center; gap: 15px 25px; font-size: 13px }
       footer span { width: 100%; justify-content: center }
     }
@@ -234,6 +222,45 @@
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
     @media (forced-colors: active) { h1 span { color: CanvasText } }
+    .download-card { width: min(52%, 555px); padding: 16px; margin-top: 26px; border-radius: 16px }
+    .platforms { display: flex; padding: 4px; gap: 4px; background: #080c14; border: 1px solid var(--line); border-radius: 11px }
+    .platforms button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; padding: 9px 4px; font-size: 14px; font-weight: 550; color: var(--text); border-radius: 7px }
+    .platforms button:hover { color: white }
+    .platforms button[aria-selected="true"] { color: #dcecff; background: #19325b; box-shadow: inset 0 0 0 1px #478cff66 }
+    .platforms svg { width: 17px; height: 17px }
+    .edition { gap: 7px; margin: 16px 2px 0; font-size: 14px; line-height: 1.45 }
+    .edition small { color: #a3b5d0; font-size: 13px }
+    .download-card .actions { margin: 13px 0 15px; gap: 10px }
+    .download-card .primary { flex: 1 }
+    .download-card .downloads { justify-content: center; gap: 11px; font-size: 13px }
+    .launch .platforms { margin-top: 22px }
+    .launch .platforms button { font-size: 13px }
+    .launch > *, .steps { min-width: 0 }
+    .steps details { margin-top: 12px; font-size: 13px }
+    .steps summary { color: var(--blue); cursor: pointer }
+    .steps details .command { margin-block: 6px 14px }
+    .steps details code { font-size: 12px; text-wrap: balance }
+    @media (max-width: 1240px) {
+      .steps details code { max-width: min(100%, 32.25ch) }
+      .steps details .command { justify-content: space-between }
+    }
+    .steps details strong { display: block; margin-top: 12px }
+    .steps small code { color: inherit }
+    @media (max-width: 940px) {
+      .launch .platforms { max-width: 390px }
+      .download-card { width: 56% }
+      .download-card .downloads { gap: 7px; font-size: 12px }
+      .download-card .actions .btn { padding-inline: 12px }
+    }
+    @media (max-width: 760px) {
+      .download-card { margin: 22px auto 0; width: 100%; max-width: 440px; padding: 12px }
+      .download-card .actions { margin-inline: auto; max-width: none }
+      .edition { flex-direction: column; gap: 3px }
+      .platforms button { font-size: 13px; gap: 5px }
+      .launch .platforms { max-width: none }
+      .download-card .downloads { font-size: clamp(10px, 2.9vw, 13px) }
+    }
+    @media (max-width: 400px) { .platforms svg { display: none } }
   </style>
 </head>
 <body id="top">
@@ -244,6 +271,8 @@
     <symbol id="apple" viewBox="0 0 24 24">
       <path d="M17.1 1c.13 1.28-.52 2.65-1.28 3.56-.88 1.02-2.24 1.81-3.57 1.7-.15-1.32.5-2.65 1.27-3.51.86-.98 2.33-1.72 3.58-1.75ZM20.83 8.26c-.2.12-2.8 1.67-2.77 4.9.03 3.87 3.37 5.15 3.42 5.17-.04.14-.53 1.81-1.76 3.53-1.02 1.43-2.07 2.95-3.75 2.98-1.64.03-2.16-.98-4.04-.98-1.87 0-2.46.95-4 .99-1.6.06-2.84-1.61-3.87-3.05C1.98 18.86.35 13.33 2.53 9.6c1.09-1.85 3.04-3 5.16-3.03 1.6-.03 3.14 1.07 4.1 1.07.95 0 2.74-1.32 4.63-1.13.78.03 3.01.31 4.41 1.75Z" transform="translate(1 0) scale(.94)"/>
     </symbol>
+    <symbol id="win" viewBox="0 0 24 24"><path d="M2 3h9v9H2zM13 3h9v9h-9zM2 14h9v8H2zM13 14h9v8h-9z"/></symbol>
+    <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h2M6 17.5h2"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
     <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5.2 4.5 9 8.5 11 4-2 8.5-5.8 8.5-11V5.5Z"/><path d="m8.5 11.7 2.4 2.5 4.8-5"/></symbol>
@@ -259,8 +288,8 @@
       <nav id="nav" class="row" aria-label="Main">
         <a href="#preview">Preview</a>
         <a href="#features">Features</a>
-        <a href="#launch">First launch</a>
-        <a href="#verify">Verify</a>
+        <a href="#launch">Quick start</a>
+        <a href="#download">Download</a>
       </nav>
       <a class="btn small" href="https://github.com/gaganggoyal/drivelens">
         <svg class="solid" aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
@@ -272,45 +301,162 @@
   <main>
     <section class="hero" id="download">
       <div class="wrap intro">
-        <div class="badge">macOS Apple Silicon (M1–M4) · v2.0.0 · 100% Offline</div>
-        <h1>X-Ray &amp; Organize<br>Your Mac — <span>Without Ever<br>Touching the Cloud.</span></h1>
-        <p>Instant storage X-Ray, native Apple Vision OCR, a type-to-filter workbench, and optional local Ollama AI. Runs strictly on <code>127.0.0.1</code> with zero-deletion sorting and 1-Click Undo.</p>
-        <div class="actions row">
-          <a class="btn primary" href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.dmg">
-            <svg class="solid" aria-hidden="true"><use href="#apple"/></svg>Download for Apple Silicon (.dmg)
-          </a>
-          <button class="btn" id="play" aria-haspopup="dialog">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke="none"/></svg>Watch demo
-          </button>
-        </div>
-        <div class="downloads row">
-          <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>Standalone .zip</a>
-          <i></i>
-          <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.sha256"><svg aria-hidden="true"><use href="#shield"/></svg>SHA-256 Checksums</a>
-          <i></i>
-          <a href="https://github.com/gaganggoyal/drivelens/releases"><svg class="solid" aria-hidden="true"><use href="#github"/></svg>GitHub Releases</a>
+        <div class="badge">DriveLens v2.0.0 · Offline file organizer</div>
+        <h1>See what’s taking<br>up space. <span>Sort it safely.</span></h1>
+        <p>Map your drive, find duplicates and search inside screenshots. Preview every move and undo a sort in one click. Your files stay on your computer or server.</p>
+        <div class="download-card panel">
+          <div class="platforms" role="tablist" aria-label="Download platform">
+            <button role="tab" id="get-mac" data-os="mac" aria-selected="true" aria-controls="get-mac-panel" tabindex="0"><svg class="solid" aria-hidden="true"><use href="#apple"/></svg>macOS</button>
+            <button role="tab" id="get-windows" data-os="windows" aria-selected="false" aria-controls="get-windows-panel" tabindex="-1"><svg class="solid" aria-hidden="true"><use href="#win"/></svg>Windows</button>
+            <button role="tab" id="get-linux" data-os="linux" aria-selected="false" aria-controls="get-linux-panel" tabindex="-1"><svg aria-hidden="true"><use href="#server"/></svg>Linux VPS</button>
+          </div>
+          <div role="tabpanel" id="get-mac-panel" aria-labelledby="get-mac" data-panel="mac">
+            <div class="edition row spread"><strong>macOS Apple Silicon</strong><small>Apple Vision OCR</small></div>
+            <div class="actions row">
+              <a class="btn primary" href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.dmg"><svg aria-hidden="true"><use href="#download-icon"/></svg>Download for Mac (.dmg)</a>
+              <button class="btn play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke="none"/></svg>Watch demo</button>
+            </div>
+            <div class="downloads row">
+              <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>Standalone ZIP</a><i></i>
+              <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.sha256"><svg aria-hidden="true"><use href="#shield"/></svg>SHA-256</a><i></i>
+              <a href="https://github.com/gaganggoyal/drivelens/releases/tag/v2.0.0"><svg class="solid" aria-hidden="true"><use href="#github"/></svg>GitHub Release</a>
+            </div>
+          </div>
+          <div role="tabpanel" id="get-windows-panel" aria-labelledby="get-windows" data-panel="windows" hidden>
+            <div class="edition row spread"><strong>Windows 10/11 · x64</strong><small>Windows OCR</small></div>
+            <div class="actions row">
+              <a class="btn primary" href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Windows_x64_setup.exe"><svg aria-hidden="true"><use href="#download-icon"/></svg>Windows setup (.exe)</a>
+              <button class="btn play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke="none"/></svg>Watch demo</button>
+            </div>
+            <div class="downloads row">
+              <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Windows_x64_portable.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>Portable ZIP</a><i></i>
+              <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Windows_x64.sha256"><svg aria-hidden="true"><use href="#shield"/></svg>SHA-256</a><i></i>
+              <a href="https://github.com/gaganggoyal/drivelens/releases/tag/v2.0.0"><svg class="solid" aria-hidden="true"><use href="#github"/></svg>GitHub Release</a>
+            </div>
+          </div>
+          <div role="tabpanel" id="get-linux-panel" aria-labelledby="get-linux" data-panel="linux" hidden>
+            <div class="edition row spread"><strong>Linux VPS Headless · x64</strong><small>Ubuntu / Debian</small></div>
+            <div class="actions row">
+              <a class="btn primary" href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Linux_x64_headless.tar.gz"><svg aria-hidden="true"><use href="#download-icon"/></svg>Headless server (.tar.gz)</a>
+              <button class="btn play" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" stroke="none"/></svg>Watch demo</button>
+            </div>
+            <div class="downloads row">
+              <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Linux_x64_headless.sha256"><svg aria-hidden="true"><use href="#shield"/></svg>SHA-256</a><i></i>
+              <a href="https://github.com/gaganggoyal/drivelens/releases/tag/v2.0.0"><svg class="solid" aria-hidden="true"><use href="#github"/></svg>GitHub Release</a>
+            </div>
+          </div>
         </div>
         <img class="art" src="assets/drive.webp" width="1280" height="1280" fetchpriority="high" alt="">
       </div>
     </section>
 
     <section class="wrap panel launch" id="launch">
-      <div>
-        <h2 class="row">
-          <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 6 6-6 6m8 0h6"/></svg></span>
-          First launch on Mac
-        </h2>
-        <p>DriveLens v2.0.0 is ad-hoc signed and hasn’t been notarized by Apple. Only open it if you trust the source and <a href="#verify">verify your download</a>.</p>
+      <div id="verify">
+        <h2 class="row"><span class="icon"><svg aria-hidden="true"><use href="#shield"/></svg></span>Quick Start &amp; Verification</h2>
+        <p>Check the SHA-256 hash before opening your download. Stop if it doesn’t match the checksum for that exact file.</p>
+        <div class="platforms" role="tablist" aria-label="Quick start platform">
+            <button role="tab" id="start-mac" data-os="mac" aria-selected="true" aria-controls="start-mac-panel" tabindex="0">macOS</button>
+            <button role="tab" id="start-windows" data-os="windows" aria-selected="false" aria-controls="start-windows-panel" tabindex="-1">Windows</button>
+            <button role="tab" id="start-linux" data-os="linux" aria-selected="false" aria-controls="start-linux-panel" tabindex="-1">Linux VPS</button>
+          </div>
       </div>
-      <ol class="steps">
-        <li>Open <code>DriveLens_v2_macOS_arm64.dmg</code> and drag <strong>DriveLens</strong> into <strong>Applications</strong>.</li>
-        <li>Use <a href="https://support.apple.com/en-us/102445">Apple’s Open Anyway option</a> or run this once in <strong>Terminal</strong>.
+      <ol class="steps" role="tabpanel" id="start-mac-panel" aria-labelledby="start-mac" data-panel="mac">
+        <li>Save the <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.sha256">checksum file</a> beside your DMG or ZIP. In Terminal, run this from that folder and check that your download shows <strong>OK</strong>.
+          <div class="command">
+            <code>shasum -a 256 -c DriveLens_v2_macOS_arm64.sha256 --ignore-missing</code>
+            <button class="btn copy" aria-label="Copy Mac verification command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          </div>
+          <details><summary>Expected hashes and file sizes</summary>
+            <strong>Mac DMG · 46.98 MB (46,980,963 bytes)</strong>
+            <div class="command">
+              <code>8df376effe009522f9dec492456cfb63dae822ebee1ba894f6acc9598d7aa08c</code>
+              <button class="btn copy" aria-label="Copy Mac DMG SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+            <strong>Mac ZIP · 43.50 MB (43,495,715 bytes)</strong>
+            <div class="command">
+              <code>a4b3c8c464b5ca7339c93bd16588fdec9c9e05f2b902c04fb31f2a58c87ac30d</code>
+              <button class="btn copy" aria-label="Copy Mac ZIP SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+            <strong>Checksum file (.sha256) · 190 bytes</strong>
+            <div class="command">
+              <code>2d8b14e36764d911128fe84399ca86dce2e3f1d51513019fb523913781461ef3</code>
+              <button class="btn copy" aria-label="Copy Checksum file (.sha256) SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+          </details>
+        </li>
+        <li>Open the DMG or unzip the archive. Drag <strong>DriveLens</strong> into <strong>Applications</strong>.</li>
+        <li>This version is ad-hoc signed and hasn’t been notarized by Apple. If you trust the verified app, use <a href="https://support.apple.com/en-us/102445">Open Anyway</a> or run this once.
           <div class="command">
             <code>xattr -cr /Applications/DriveLens.app &amp;&amp; open /Applications/DriveLens.app</code>
-            <button class="btn copy" aria-label="Copy first launch command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            <button class="btn copy" aria-label="Copy Mac first launch command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
           </div>
           <small>This clears all extended attributes, including quarantine, from the app and its contents, then opens it.</small>
         </li>
+      </ol>
+      <ol class="steps" role="tabpanel" id="start-windows-panel" aria-labelledby="start-windows" data-panel="windows" hidden>
+        <li>Save the <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_Windows_x64.sha256">Windows checksums</a> beside the installer or portable ZIP. Open PowerShell in that folder and compare each hash with its matching filename.
+          <div class="command">
+            <code>Get-ChildItem -File DriveLens_v2_Windows_x64_* | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash</code>
+            <button class="btn copy" aria-label="Copy Windows verification command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          </div>
+          <details><summary>Expected hashes and file sizes</summary>
+            <strong>Windows setup EXE · 36.62 MB (36,620,205 bytes)</strong>
+            <div class="command">
+              <code>cfbdf58ace71e6cbf424d7a3a2e6041c79048bfc10274fd9d607644fcf1de7dc</code>
+              <button class="btn copy" aria-label="Copy Windows setup EXE SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+            <strong>Windows portable ZIP · 50.35 MB (50,353,394 bytes)</strong>
+            <div class="command">
+              <code>f9c78dca9969dd8e8a3a3ed208a7288e953f93e8f8464a1592f93a50ae11ee1f</code>
+              <button class="btn copy" aria-label="Copy Windows portable ZIP SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+            <strong>Checksum file (.sha256) · 205 bytes</strong>
+            <div class="command">
+              <code>0512efe163734e34fd90d6617caa61a902fb7f40c15bcf7a9d0bb3ded727037a</code>
+              <button class="btn copy" aria-label="Copy Checksum file (.sha256) SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+          </details>
+        </li>
+        <li>Run the setup EXE. For the portable build, extract the entire ZIP and keep <code>DriveLens.exe</code> and the <code>engine</code> folder together.</li>
+        <li>If SmartScreen appears, choose <strong>More info → Run anyway</strong> only if you trust the source and have verified the hash. Launch DriveLens and choose <strong>Scan a Folder</strong>.</li>
+      </ol>
+      <ol class="steps" role="tabpanel" id="start-linux-panel" aria-labelledby="start-linux" data-panel="linux" hidden>
+        <li>On an Ubuntu 24.04+ or Debian 12+ x64 server, use an unprivileged account. In an empty directory, download, verify and extract the package.
+          <div class="command">
+            <code>url=https://github.com/gaganggoyal/drivelens/releases/latest/download
+pkg=DriveLens_v2_Linux_x64_headless
+curl -fLO "$url/$pkg.tar.gz" &amp;&amp;
+curl -fLO "$url/$pkg.sha256" &amp;&amp;
+sha256sum -c "$pkg.sha256" &amp;&amp;
+tar -xzf "$pkg.tar.gz"</code>
+            <button class="btn copy" aria-label="Copy Linux download and verification commands"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          </div>
+          <details><summary>Expected hashes and file sizes</summary>
+            <strong>Linux headless archive · 52.20 MB (52,198,302 bytes)</strong>
+            <div class="command">
+              <code>b77d6ad0f5d10c123d8d31aaa308c795ad6e3c6396ed829f63d95b31cd0585a7</code>
+              <button class="btn copy" aria-label="Copy Linux headless archive SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+            <strong>Checksum file (.sha256) · 105 bytes</strong>
+            <div class="command">
+              <code>1a9148adfafaa9860de364ade73de3cd10daaa748a16b35a3b73861ac1cba8d4</code>
+              <button class="btn copy" aria-label="Copy Checksum file (.sha256) SHA-256"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+            </div>
+          </details>
+        </li>
+        <li>After you see <strong>OK</strong>, start the engine on the server. Keep this terminal open and the session token private.
+          <div class="command">
+            <code>./drivelens-engine --headless</code>
+            <button class="btn copy" aria-label="Copy Linux start command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          </div>
+        </li>
+        <li>In a separate terminal <strong>on your computer</strong>, replace <code>user@vps</code> with your SSH login. Keep the tunnel open.
+          <div class="command">
+            <code>ssh -L 8765:127.0.0.1:8765 user@vps</code>
+            <button class="btn copy" aria-label="Copy SSH tunnel command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+          </div>
+        </li>
+        <li>Open <code>http://127.0.0.1:8765/</code> locally and paste the token. Choose a server folder. For optional OCR, run <code>sudo apt install tesseract-ocr</code> on the VPS and restart the engine.</li>
       </ol>
     </section>
 
@@ -345,7 +491,7 @@
         <article class="panel">
           <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg></span>
           <h3>100% local</h3>
-          <p>The engine listens only on <code>127.0.0.1</code>. Scan your drives offline with zero telemetry, cloud uploads or external API calls.</p>
+          <p>The engine starts on <code>127.0.0.1</code>. Scan your drives offline with zero telemetry, cloud uploads or external API calls.</p>
         </article>
         <article class="panel">
           <span class="icon"><svg aria-hidden="true"><use href="#shield"/></svg></span>
@@ -354,13 +500,13 @@
         </article>
         <article class="panel">
           <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4m4-7h10m-10 3h10m-10 3h6"/></svg></span>
-          <h3>Built-in Apple Vision OCR</h3>
-          <p>Find a receipt by its store name or a screenshot by a line of text. Apple Vision reads the image on your Mac without Homebrew or a cloud service.</p>
+          <h3>Offline text recognition</h3>
+          <p>Find a receipt by its store name or a screenshot by a line of text. Use Apple Vision on Mac, native Windows OCR on PC or Tesseract on Linux.</p>
         </article>
         <article class="panel">
           <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5M7 8.5h6M7 12h4"/></svg></span>
           <h3>Type-to-Filter Workbench</h3>
-          <p>Try <code>ext:pdf size:&gt;50mb</code> or <code>is:duplicate -ext:png</code>. See why a file would move. Open it, show it in Finder, move it to quarantine or send it to Trash for later recovery.</p>
+          <p>Try <code>ext:pdf size:&gt;50mb</code> or <code>is:duplicate -ext:png</code>. See why a file would move. Preview a file, locate it on your desktop or copy its server path. Move it to quarantine or recoverable Trash.</p>
         </article>
         <article class="panel">
           <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9ZM19 2v5m-2.5-2.5h5"/></svg></span>
@@ -375,32 +521,11 @@
       </div>
     </section>
 
-    <section class="wrap block panel verify" id="verify">
-      <h2 class="row"><span class="icon"><svg aria-hidden="true"><use href="#shield"/></svg></span>SHA-256 verification</h2>
-      <p>Download the <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.sha256">checksum file</a> into the same folder as your v2.0.0 archive. These are the expected SHA-256 hashes.</p>
-      <div class="hash">
-        <div>
-          <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.dmg"><svg aria-hidden="true"><use href="#download-icon"/></svg>DriveLens_v2_macOS_arm64.dmg</a>
-          <small>46.98 MB (46,980,963 bytes)</small>
-          <code>8df376effe009522f9dec492456cfb63dae822ebee1ba894f6acc9598d7aa08c</code>
-        </div>
-        <div>
-          <a href="https://github.com/gaganggoyal/drivelens/releases/latest/download/DriveLens_v2_macOS_arm64.zip"><svg aria-hidden="true"><use href="#download-icon"/></svg>DriveLens_v2_macOS_arm64.zip</a>
-          <small>43.50 MB (43,495,715 bytes)</small>
-          <code>a4b3c8c464b5ca7339c93bd16588fdec9c9e05f2b902c04fb31f2a58c87ac30d</code>
-        </div>
-      </div>
-      <p>Run this in Terminal from that folder. Only proceed if your archive’s name appears with <strong>OK</strong>. Missing files are skipped.</p>
-      <div class="command">
-        <code>shasum -a 256 -c DriveLens_v2_macOS_arm64.sha256 --ignore-missing</code>
-        <button class="btn copy" aria-label="Copy verification command"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="wrap row">
-      <span class="row"><img src="assets/lens.svg" width="26" height="26" alt="">DriveLens v2.0.0 · Built for Apple Silicon</span>
+      <span class="row"><img src="assets/lens.svg" width="26" height="26" alt="">DriveLens v2.0.0 · macOS · Windows · Linux VPS</span>
       <a href="https://github.com/gaganggoyal/drivelens">GitHub</a>
       <a href="https://github.com/gaganggoyal/drivelens/releases">Releases</a>
       <a href="#top">Back to top ↑</a>
@@ -420,6 +545,33 @@
   </dialog>
 
   <script>
+    // Keep both selectors in sync without moving focus or scrolling on selection.
+    const platformTabs = document.querySelectorAll('[data-os]');
+    function selectPlatform(os) {
+      platformTabs.forEach(tab => {
+        const active = tab.dataset.os === os;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      document.querySelectorAll('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== os);
+    }
+    platformTabs.forEach(tab => {
+      tab.onclick = () => selectPlatform(tab.dataset.os);
+      tab.onkeydown = event => {
+        const items = Array.from(tab.parentNode.children);
+        const index = items.indexOf(tab);
+        const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: items.length - 1 }[event.key];
+        if (next == null) return;
+        event.preventDefault();
+        const target = items[(next + items.length) % items.length];
+        selectPlatform(target.dataset.os);
+        target.focus();
+      };
+    });
+    const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+    selectPlatform(/\bwin/i.test(platform) ? 'windows' :
+      /linux/i.test(platform) && !/android/i.test(navigator.userAgent) ? 'linux' : 'mac');
+
     const menu = document.querySelector('.menu');
     const nav = document.querySelector('#nav');
     function setMenu(open) {
@@ -458,10 +610,10 @@
     };
     const demo = document.querySelector('#demo');
     const video = demo.querySelector('video');
-    document.querySelector('#play').onclick = () => {
+    document.querySelectorAll('.play').forEach(button => button.onclick = () => {
       demo.showModal();
       video.play().catch(() => { /* Native controls remain available if playback requires another tap. */ });
-    };
+    });
     demo.onclose = () => video.pause();
     document.querySelectorAll('dialog').forEach(dialog => {
       dialog.querySelector('.close').onclick = () => dialog.close();
